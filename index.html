@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Program Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<!-- Role Selection Modal (First Screen) -->
+<div id="role-selection-modal">
+  <div class="role-selection-container">
+    <div class="role-selection-header">
+      <h1 class="role-selection-title">Welcome to Program Explorer</h1>
+      <p class="role-selection-subtitle">Choose how you'd like to use our platform</p>
+    </div>
+    
+    <div class="role-cards-container">
+      <!-- Creator/Author Card -->
+      <div class="role-card creator" data-role="creator">
+        <div class="role-icon">👨‍💻</div>
+        <h3 class="role-title">I'm a Creator</h3>
+        <p class="role-description">Share your code projects with the community and help others build amazing things.</p>
+        <ul class="role-features">
+          <li>Upload and publish your projects</li>
+          <li>Manage project versions and updates</li>
+          <li>Track downloads and user feedback</li>
+          <li>Build your developer portfolio</li>
+        </ul>
+      </div>
+      
+      <!-- User/Customer Card -->
+      <div class="role-card user" data-role="user">
+        <div class="role-icon">🚀</div>
+        <h3 class="role-title">I'm a User</h3>
+        <p class="role-description">Discover, download, and install amazing code projects created by the community.</p>
+        <ul class="role-features">
+          <li>Browse and discover projects</li>
+          <li>Download and install easily</li>
+          <li>Rate and review projects</li>
+          <li>Save favorites for later</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="guest-option">
+      <button class="guest-btn" id="browse-as-guest">Just browsing for now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal (Second Screen) -->
+<div id="auth-modal" class="hidden">
+  <!-- Welcome Selection -->
+  <div class="auth-box" id="auth-selection">
+    <h2 class="auth-title" id="auth-title">Join as Creator</h2>
+    <p class="auth-msg" id="auth-msg">Create your account to start sharing your projects</p>
+    <button class="auth-btn-blue" id="login-btn">Log In</button>
+    <button class="auth-btn-blue" id="signup-btn">Sign Up</button>
+    <div class="auth-guest">
+      <button type="button" class="guest-btn-text" id="guest-btn">Continue as Guest</button>
+    </div>
+  </div>
+  
+  <!-- Login Form -->
+  <form class="auth-box hidden" id="login-form">
+    <h2 class="auth-title" id="login-title">Login as Creator</h2>
+    <input type="email" id="login-email" placeholder="Email" required />
+    <input type="password" id="login-password" placeholder="Password" required />
+    <div class="error-msg" id="login-error"></div>
+    <button type="submit" class="auth-btn-blue" id="login-submit-btn">Log In</button>
+    <div class="auth-alt">
+      <button type="button" class="guest-btn-text" id="guest-btn-login">Continue as Guest</button>
+      <button type="button" class="switch-link" id="to-signup">Need an account? Sign up</button>
+    </div>
+  </form>
+  
+  <!-- Signup Form -->
+  <form class="auth-box hidden" id="signup-form">
+    <h2 class="auth-title" id="signup-title">Sign Up as Creator</h2>
+    <input type="text" id="signup-name" placeholder="Full Name" required />
+    <input type="email" id="signup-email" placeholder="Email" required />
+    <input type="password" id="signup-password" placeholder="Password" required />
+    <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required />
+    <div class="error-msg" id="signup-error"></div>
+    <button type="submit" class="auth-btn-blue" id="signup-submit-btn">Sign Up</button>
+    <div class="auth-alt">
+      <button type="button" class="guest-btn-text" id="guest-btn-signup">Continue as Guest</button>
+      <button type="button" class="switch-link" id="to-login">Already have an account? Log in</button>
+    </div>
+  </form>
+</div>
+
+<!-- User Type Badge -->
+<div id="user-type-badge" class="user-type-badge hidden">Guest</div>
+
+<!-- Main Website Content -->
+<header class="hidden" id="main-header">
+  <nav class="navbar">
+    <div class="logo-area">
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/bb477e41-4b3d-4e50-8295-68fb6a0aca3d.png" alt="Logo" class="brand-logo" />
+      <div class="logo" data-tooltip="This website has good videos">
+        <span>dev</span>ME
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search programs..." />
+    </div>
+    <div id="menu-btn" aria-label="Menu" role="button" tabindex="0">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </nav>
+</header>
+
+<main class="hidden" id="main-content">
+  <section class="hero-features">
+    <div class="features-container">
+      <h1 id="main-title">Level Up Your Coding</h1>
+      <div class="typing-effect">
+        <span id="typed-text"></span><span class="cursor">|</span>
+      </div>
+    </div>
+  </section>
+  
+  <section class="programs-section">
+    <h2 id="programs-title">Published Programs</h2>
+    <div class="programs-container" id="programs-container">
+      <!-- JS inserts program cards here -->
+    </div>
+  </section>
+</main>
+<!-- Creator Publishing Page -->
+<div id="creator-dashboard" class="hidden">
+    <div class="publish-container">
+      <div class="publish-header">
+        <h1 class="publish-title">📤 Publish Your Project</h1>
+        <p class="publish-subtitle">Share your amazing code with the community</p>
+      </div>
+      
+      <form id="publish-form" class="publish-form">
+        <!-- Project Details Section -->
+        <div class="form-section">
+          <h3 class="section-title">Project Details</h3>
+          
+          <div class="form-group">
+            <label for="project-name">Project Name *</label>
+            <input type="text" id="project-name" placeholder="e.g., Weather Dashboard App" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="project-category">Category *</label>
+            <select id="project-category" required>
+              <option value="">Select category</option>
+              <option value="web">Web Development</option>
+              <option value="mobile">Mobile App</option>
+              <option value="desktop">Desktop Application</option>
+              <option value="game">Game Development</option>
+              <option value="ai-ml">AI/ML</option>
+              <option value="data">Data Science</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="project-description">Project Description *</label>
+            <textarea id="project-description" rows="6" placeholder="Describe your project, its features, and what makes it special..." required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="project-tags">Tags (comma separated)</label>
+            <input type="text" id="project-tags" placeholder="e.g., react, javascript, api, responsive" />
+          </div>
+        </div>
+        
+        <!-- Code Upload Section -->
+        <div class="form-section">
+          <h3 class="section-title">Upload Your Code</h3>
+          
+          <div class="upload-area" id="upload-area">
+            <div class="upload-icon">📁</div>
+            <p class="upload-text">Drag & drop your code files here</p>
+            <p class="upload-subtext">or</p>
+            <label for="file-input" class="upload-btn">Browse Files</label>
+            <input type="file" id="file-input" multiple accept=".zip,.rar,.tar,.gz,.js,.html,.css,.py,.java,.cpp,.c,.json" hidden />
+            <p class="upload-hint">Supported: .zip, .rar, source code files (max 50MB)</p>
+          </div>
+          
+          <div id="file-list" class="file-list"></div>
+        </div>
+        
+        <!-- GitHub Link (Optional) -->
+        <div class="form-section">
+          <h3 class="section-title">Repository Link (Optional)</h3>
+          <div class="form-group">
+            <label for="github-link">GitHub Repository URL</label>
+            <input type="url" id="github-link" placeholder="https://github.com/username/repository" />
+          </div>
+        </div>
+        
+        <!-- Terms & Conditions -->
+        <div class="form-section">
+          <div class="terms-container">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms-checkbox" required />
+              <span>I agree to the <button type="button" id="show-terms-btn" class="terms-link">Terms & Conditions</button></span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancel-publish">Cancel</button>
+          <button type="submit" class="btn-primary">🚀 Publish Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+  <!-- Terms & Conditions Modal -->
+  <div id="terms-modal" class="hidden">
+    <div class="terms-modal-content">
+      <button id="close-terms" class="modal-close">&times;</button>
+      <h2 class="terms-modal-title">Terms & Conditions</h2>
+      <div class="terms-content">
+        <h3>1. Code Ownership & Rights</h3>
+        <p>By uploading your code to Program Explorer, you confirm that you are the original author or have the necessary rights to share this code.</p>
+        
+        <h3>2. Code Quality & Safety</h3>
+        <p>You must ensure that your code:</p>
+        <ul>
+          <li>Is free from malware, viruses, or malicious content</li>
+          <li>Does not violate any third-party intellectual property rights</li>
+          <li>Does not contain offensive or inappropriate content</li>
+          <li>Is properly documented and functional</li>
+        </ul>
+        
+        <h3>3. License & Usage</h3>
+        <p>You grant Program Explorer and its users a non-exclusive license to use, download, and modify your code for personal and educational purposes.</p>
+        
+        <h3>4. Content Removal</h3>
+        <p>Program Explorer reserves the right to remove any content that violates these terms or community guidelines without prior notice.</p>
+        
+        <h3>5. Liability</h3>
+        <p>You are solely responsible for the code you publish. Program Explorer is not liable for any damages resulting from the use of published code.</p>
+        
+        <h3>6. Privacy</h3>
+        <p>Your contact information will be displayed publicly. Ensure you're comfortable with this before publishing.</p>
+        
+        <h3>7. Acceptance</h3>
+        <p>By clicking "Publish Project," you agree to comply with all terms stated above.</p>
+      </div>
+      <button id="accept-terms" class="btn-primary">I Accept</button>
+    </div>
+  </div>
+  
+<footer class="hidden" id="main-footer">
+  <p>&copy; 2025 Program Explorer. All rights reserved.</p>
+</footer>
+
+<!-- Dialog Overlay -->
+<div id="dialog-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <div id="dialog-box">
+    <h3 id="dialog-title">Menu</h3>
+    <ul>
+      <li><button type="button" class="dialog-item">Download History</button></li>
+      <li><button type="button" class="dialog-item">Settings</button></li>
+      <li><button type="button" class="dialog-item">Help</button></li>
+      <li><button type="button" class="dialog-item">Logout</button></li>
+    </ul>
+    <button id="dialog-close" aria-label="Close Menu">&times;</button>
+  </div>
+</div>
+
+<div class="instagram-footer">
+  <a href="https://www.instagram.com/logixlane1011?igsh=MXNyZjhuN2t2djY3dg==" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="instagram-link">
+      <svg class="instagram-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+              <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#FED576"/>
+                  <stop offset="25%" style="stop-color:#F47133"/>
+                  <stop offset="50%" style="stop-color:#BC3081"/>
+                  <stop offset="100%" style="stop-color:#4C63D2"/>
+              </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#instagram-gradient)" stroke-width="2" fill="none"/>
+          <circle cx="12" cy="12" r="4" stroke="url(#instagram-gradient)" stroke-width="2" fill="none"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="url(#instagram-gradient)"/>
+      </svg>
+      <span class="instagram-text">
+          Follow us on Instagram: <span class="instagram-username">@logixlane1011</span>
+      </span>
+  </a>
+</div>
+<script src="./scripy.js"></script>
+</body>
+</html>
